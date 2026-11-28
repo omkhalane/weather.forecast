@@ -15,7 +15,7 @@
   <img src="https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111827" alt="JavaScript" />
   <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
   <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3" />
-  <img src="https://img.shields.io/badge/OpenWeather-API-EB6E4B?style=for-the-badge" alt="OpenWeather API" />
+  <img src="https://img.shields.io/badge/Open--Meteo-API-2A79C5?style=for-the-badge" alt="Open-Meteo API" />
   <img src="https://img.shields.io/badge/License-MIT-2563EB?style=for-the-badge" alt="MIT License" />
 </p>
 
@@ -51,26 +51,7 @@ It provides current weather conditions for the user's location or a searched cit
 
 ## Architecture
 
-```text
-┌──────────────────────────┐
-│        Web Browser       │
-│                          │
-│  Geolocation  +  Search  │
-└────────────┬─────────────┘
-             │
-             ▼
-┌──────────────────────────┐
-│    Weather API Layer     │
-│                          │
-│   /api/weather           │
-│   /api/cities            │
-└────────────┬─────────────┘
-             │
-             ▼
-┌──────────────────────────┐
-│      OpenWeather API     │
-└──────────────────────────┘
-```
+The browser calls the [Open-Meteo weather API](https://open-meteo.com/en/docs) and [geocoding API](https://open-meteo.com/en/docs/geocoding-api) directly. No backend, API key, environment variable, or build step is required. Browser geolocation provides coordinates; city search provides city names and coordinates. GPS weather is labelled “Your location” because the geocoding API does not provide reverse geocoding.
 
 ## Tech Stack
 
@@ -78,61 +59,24 @@ It provides current weather conditions for the user's location or a searched cit
 | --- | --- |
 | UI | HTML5, CSS3 |
 | Client logic | Vanilla JavaScript |
-| Weather data | OpenWeather API |
+| Weather and city search | Open-Meteo / GeoNames |
 | Location | Browser Geolocation API |
 | Persistence | `sessionStorage` |
-| Static hosting | GitHub Pages |
-| Serverless hosting | Vercel-compatible functions |
-
-## Project Structure
-
-```text
-weather.forecast/
-├── api/
-│   ├── cities.js
-│   └── weather.js
-├── images/
-│   ├── cloud.png
-│   ├── humidity.png
-│   ├── loading.gif
-│   ├── location.png
-│   ├── search.png
-│   ├── weather-app.png
-│   └── wind.png
-├── config.js
-├── index.html
-├── script.js
-├── style.css
-├── LICENSE
-└── README.md
-```
+| Hosting | GitHub Pages |
 
 ## Getting Started
-
-### Clone
 
 ```bash
 git clone https://github.com/omkhalane/weather.forecast.git
 cd weather.forecast
+python3 -m http.server 8000
 ```
 
-### GitHub Pages
+Open http://localhost:8000 in your browser. For GitHub Pages, choose **Settings → Pages → Deploy from a branch → main → / (root)**. No secrets or credentials are needed. Geolocation requires a secure context (HTTPS or localhost).
 
-GitHub Pages is a static host. It cannot keep a browser-delivered weather credential private.
+## Data attribution and limits
 
-For Pages, use a credential intended for client-side use and restrict it as tightly as your OpenWeather account allows. Do not use an unrestricted production credential.
-
-For deployments that support server-side environment variables, the included `api/` routes keep the credential on the server.
-
-### GitHub Pages setup
-
-Open **Settings → Pages** and choose:
-
-```text
-Source: Deploy from a branch
-Branch: main
-Folder: / (root)
-```
+Weather data: [Open-Meteo](https://open-meteo.com/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)); city data via GeoNames. The free hosted API is intended for non-commercial use and subject to [usage limits and terms](https://open-meteo.com/en/terms). This app displays current conditions; it does not yet display hourly or daily forecasts.
 
 ## License
 
