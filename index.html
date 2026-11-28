@@ -35,8 +35,8 @@
 
             <!-- Search Container -->
             <form class="formContainer" data-searchForm>
-                <input type="text" placeholder="Search for city..." data-searchInput />
-                <button class="btn" type="submit">
+                <input type="text" placeholder="Search for city..." aria-label="City name" autocomplete="off" data-searchInput />
+                <button class="btn" type="submit" aria-label="Search city">
                     <img src="./images/search.png" width="20" height="20" loading="lazy" />
                 </button>
             </form>
@@ -58,11 +58,11 @@
             <div class="userInfoContainer subContainer">
                 <div class="name">
                     <p data-cityName></p>
-                    <img data-countryFlag />
+                    <img data-countryFlag alt="" />
                 </div>
 
                 <p data-weatherDesc></p>
-                <img data-weatherIcon />
+                <img data-weatherIcon alt="" />
 
                 <p data-temp></p>
 
@@ -93,10 +93,9 @@
 
             <!-- Location Not Found -->
 
-<div class="errorContainer subContainer" >
-</div>
-            </div>
+<div class="errorContainer subContainer" role="alert"></div>
         </div>
+        <footer class="attribution">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>). City data via GeoNames.</footer>
     </div>
 </body>
 
