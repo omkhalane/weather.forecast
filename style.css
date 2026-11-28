@@ -13,7 +13,8 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh;
+    padding: 16px;
     margin: 0;
 }
 
@@ -62,6 +63,8 @@ h1 {
 }
 
 .formContainer {
+    position: relative;
+    width: 100%;
     display: none; /* Initially hidden */
     justify-content: center;
     margin-bottom: 20px;
@@ -135,12 +138,14 @@ button img {
 
 ul {
     list-style-type: none;
-    margin: 50px;
+    margin: 0;
+    top: calc(100% + 4px);
+    left: 0;
     padding: 0;
     position: absolute;
     background-color: white;
-    border: px solid #ccc;
-    width: calc(300px - 10px);
+    border: 1px solid #ccc;
+    width: 100%;
     max-height: 150px;
     overflow-y: auto;
     z-index: 1000;
@@ -150,7 +155,7 @@ ul {
 
 
 ul li {
-    padding: 10px;
+    padding: 0;
     cursor: pointer;
     transition: background-color 0.3s ease;
 }
@@ -159,3 +164,10 @@ ul li:hover {
     background-color: #f0f4f8;
 }
 
+
+.formContainer ul[hidden] { display: none; }
+.formContainer li button { width: 100%; margin: 0; border-radius: 0; background: transparent; color: #333; text-align: left; font-size: 0.9rem; }
+.formContainer li button:focus-visible { outline: 2px solid #4a90e2; outline-offset: -2px; }
+.name img { width: 32px; vertical-align: middle; }
+.attribution { margin-top: 20px; font-size: 0.7rem; font-weight: 400; color: #555; }
+.attribution a { color: inherit; }
